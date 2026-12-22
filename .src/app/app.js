@@ -221,16 +221,6 @@ function exploreInfo(i) {
     <div class="explore__btns"><a class="btn btn--navy" href="/products/${c.slug}">View ${c.products.length} products ${ARR}</a></div>`;
 }
 
-function spotData() {
-  const mp = P['filter-multiport-valve'], md = P['filtration-media-sand'];
-  return [
-    { x: 53.5, y: 14.5, t: 'Pressure Gauge', d: 'Pool filters should be cleaned or backwashed once a week, or whenever the pressure gauge rises 8–10 psi above normal.', h: '/products/pool-filters', l: 'Swimming pool filters' },
-    { x: 27, y: 38, t: 'Multiport Valve', d: mp ? sent(mp.intro[0], 1) : '', h: mp ? prodHref(mp) : '/products/pool-filters', l: 'Filter multiport valve' },
-    { x: 71, y: 48, t: 'Filter Tank', d: sent(CAT['pool-filters'].intro[0], 1), h: '/products/pool-filters/top-mount-sand-filter', l: 'Top mount sand filter' },
-    { x: 60, y: 66, t: 'Filtration Media', d: md ? sent(md.intro[0], 1) : '', h: md ? prodHref(md) : '/products/pool-filters', l: 'Filtration media' },
-  ];
-}
-
 function buildStaticHTML() {
   return `<div class="build__static"><div class="wrap">${SV.map((s, i) => `
     <article class="cn-stage"><span class="cn-stage__n">${pad2(i + 1)}</span>
@@ -240,8 +230,6 @@ function buildStaticHTML() {
 }
 
 function homeHTML() {
-  const sd = spotData();
-  const gal = ['ring', 'ladder', 'slide', 'family', 'garden', 'relax', 'waterfall'];
   const pillars = [
     [M.equipments, ALT.equipments, 'Manufacturers', 'We manufacture high-quality swimming pool equipment, including pool filters, fittings, and accessories that ensure crystal-clear, hygienic water for every pool.', '/products/pool-filters', 'Pool filters'],
     [M.range, ALT.range, 'Suppliers', 'As a trusted supplier, we provide a complete range of energy-efficient swimming pool products like pool pumps, pool filters, and accessories for residential and commercial projects.', '/products/pool-pumps', 'Pool pumps'],
@@ -302,17 +290,18 @@ function homeHTML() {
 </div></section>
 </div>
 
-<section class="known" aria-labelledby="kn-h"><div class="wrap">
-  <div class="known__top">
-    <div><p class="eyebrow">What we are known for</p><h2 id="kn-h" class="known__h">Get complete swimming pool construction &amp; equipment solutions.</h2></div>
-    <div class="known__txt"><p>${esc(KNOWN[0])}</p><p>${esc(KNOWN[2])}</p></div>
-  </div>
-  <div class="known__band">
-    <div class="known__media">${img(M.underwater, ALT.underwater, { sizes: '100vw' })}</div>
-    <div class="known__tiles"><i class="known__line" aria-hidden="true"></i>
-      <a class="known__tile" href="/products"><span class="num">01</span><h3>Full Range of <span>Swimming Pool Equipment</span></h3><span class="known__go">Explore Products ${ARR}</span></a>
-      <a class="known__tile" href="/services/swimming-pool-construction"><span class="num">02</span><h3>Swimming Pool <span>Construction Services</span></h3><span class="known__go">Construction ${ARR}</span></a>
+<section class="explore sec" aria-labelledby="ex-h"><div class="wrap">
+  <div class="explore__head"><div><p class="eyebrow">Product universe</p><h2 id="ex-h" class="h-l" style="margin-top:20px">Sixteen categories of swimming pool equipment.</h2></div>
+    <a class="btn btn--navy magnetic" href="/products">All products ${ARR}</a></div>
+  <div class="explore__ui">
+    <div class="explore__list" role="tablist" aria-label="Product categories" data-lenis-prevent>
+      ${CATS.map((c, i) => `<button type="button" role="tab" id="ex-t${i}" aria-controls="ex-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${pad2(i + 1)}</small>${esc(c.name)}</button>`).join('')}
     </div>
+    <div class="explore__stage"><div class="explore__prog" aria-hidden="true"><i style="transform:scaleY(${1 / CATS.length})"></i></div><div class="explore__depth" aria-hidden="true"></div>
+      <span class="explore__big" aria-hidden="true"><b>01</b></span>
+      <div class="explore__img">${img(CATS[0].img, catImgAlt(CATS[0]), { sizes: '(max-width:900px) 90vw, 520px' })}</div>
+      <div class="explore__glare" aria-hidden="true"></div><i class="explore__scan" aria-hidden="true"></i></div>
+    <div class="explore__info" id="ex-panel" role="tabpanel" aria-live="polite">${exploreInfo(0)}</div>
   </div>
 </div></section>
 
@@ -329,53 +318,14 @@ function homeHTML() {
   ${buildStaticHTML()}
 </div></section>
 
-<section class="explore sec" aria-labelledby="ex-h"><div class="wrap">
-  <div class="explore__head"><div><p class="eyebrow">Product universe</p><h2 id="ex-h" class="h-l" style="margin-top:20px">Sixteen categories of swimming pool equipment.</h2></div>
-    <a class="btn btn--navy magnetic" href="/products">All products ${ARR}</a></div>
-  <div class="explore__ui">
-    <div class="explore__list" role="tablist" aria-label="Product categories" data-lenis-prevent>
-      ${CATS.map((c, i) => `<button type="button" role="tab" id="ex-t${i}" aria-controls="ex-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${pad2(i + 1)}</small>${esc(c.name)}</button>`).join('')}
-    </div>
-    <div class="explore__stage"><div class="explore__prog" aria-hidden="true"><i style="transform:scaleY(${1 / CATS.length})"></i></div><div class="explore__depth" aria-hidden="true"></div>
-      <span class="explore__big" aria-hidden="true"><b>01</b></span>
-      <div class="explore__img">${img(CATS[0].img, catImgAlt(CATS[0]), { sizes: '(max-width:900px) 90vw, 520px' })}</div>
-      <div class="explore__glare" aria-hidden="true"></div><i class="explore__scan" aria-hidden="true"></i></div>
-    <div class="explore__info" id="ex-panel" role="tabpanel" aria-live="polite">${exploreInfo(0)}</div>
-  </div>
-</div></section>
-
-<section class="spot sec on-dark" aria-labelledby="sp-h"><div class="wrap spot__grid">
-  <svg class="spot__svg" aria-hidden="true"></svg>
-  <div class="spot__intro"><p class="eyebrow">Product spotlight</p>
-    <h2 id="sp-h" class="h-m">Inside a fibreglass sand filter.</h2>
-    <p class="lead">The filter is the heart of every swimming pool circulation system. Explore its key parts.</p>
-    <div class="spot__labels">${sd.map((h, i) => `<button type="button" class="spot__lab${i ? '' : ' is-on'}" data-i="${i}"><b>${pad2(i + 1)}</b><span>${esc(h.t)}</span></button>`).join('')}</div>
-  </div>
-  <div class="spot__stage">
-    <div class="spot__light" aria-hidden="true"></div><div class="spot__floor" aria-hidden="true"></div>
-    <div class="spot__card">${img(M.filter, ALT.filter, { sizes: '(max-width:900px) 90vw, 40vw' })}
-      ${sd.map((h, i) => `<button type="button" class="spot__hs${i ? '' : ' is-on'}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${esc(h.t)}"><span class="spot__tip${h.x > 60 ? ' is-l' : ''}" aria-hidden="true">${esc(h.t)}</span></button>`).join('')}
-    </div>
-  </div>
-  <div class="spot__detail" aria-live="polite"></div>
-</div></section>
-
-<section class="why on-dark" aria-labelledby="wy-h"><div class="wrap">
+<section class="why" aria-labelledby="wy-h"><div class="wrap">
   <div class="why__head">
     <div><p class="eyebrow">Why choose us</p>
       <h2 id="wy-h" class="why__title"><span>Expertise.</span> <span>Commitment.</span> <span class="aqua">Innovation.</span></h2></div>
     <div class="why__aside"><p class="lead">We combine expertise, commitment, and innovation to deliver superior solutions.</p>
-      <a class="link aqua" href="/why-choose-us">Why choose Blue Aid ${ARR}</a></div>
+      <a class="link" href="/why-choose-us">Why choose Blue Aid ${ARR}</a></div>
   </div>
   <div class="why__grid">${WHY.map((w, i) => `<article class="why__card"><span class="why__n">${pad2(i + 1)}</span><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></article>`).join('')}</div>
-</div></section>
-
-<section class="gal" aria-labelledby="gl-h"><div class="wrap">
-  <div class="gal__head">
-    <h2 id="gl-h" class="gal__t"><span class="g1">The art &amp;</span> <span class="g2 aqua thin">engineering of water.</span></h2>
-    <p class="gal__note">Water, light and form — the spaces every Blue Aid product and pool is made for.</p>
-  </div>
-  <div class="gal__grid">${gal.map((k, i) => `<figure class="gal__fig gal__fig--${i + 1}">${img(M[k], ALT[k], { sizes: i === 0 || i > 4 ? '(max-width:900px) 100vw, 50vw' : '(max-width:900px) 50vw, 25vw' })}<figcaption>${esc(ALT[k])}</figcaption></figure>`).join('')}</div>
 </div></section>
 
 <section class="voices on-dark" aria-labelledby="vc-h"><div class="wrap">
@@ -511,7 +461,7 @@ function initHome(api) {
     api.on(c, 'pointerleave', () => { mosaic.classList.remove('has-hl'); f.classList.remove('is-hl'); });
   });
 
-  if (!g) { initBuild(api); initExplore(api); initSpot(api); initFaq(api); return; }
+  if (!g) { initExplore(api); initBuild(api); initFaq(api); return; }
 
   /* 01 hero — loader-synced mask reveal, word rise, buttons wiped in place, then scroll clip */
   const hero = $('.hero', R), media = $('.hero__media', R);
@@ -563,31 +513,13 @@ function initHome(api) {
   gsap.fromTo('.story__line', { scaleX: 0 }, { scaleX: 1, stagger: .12, duration: 1.4, delay: .3, ease: 'expo.inOut', scrollTrigger: { ...scTr } });
   gsap.fromTo('.story__ico', { rotate: -120, scale: 0 }, { rotate: 0, scale: 1, stagger: .12, duration: 1.2, delay: .35, ease: 'back.out(1.6)', scrollTrigger: { ...scTr } });
 
-  /* 04 known for — heading wipe, band opens out of an inset frame, tiles surface along an aqua rule */
-  const kb = $('.known__band', R);
-  gsap.fromTo('.known__h', { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% 0% -10% 0%)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.known', start: 'top 72%' } });
-  gsap.fromTo('.known__txt p', { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.known', start: 'top 72%' } });
-  gsap.fromTo(kb, { clipPath: 'inset(0% 8% 0% 8% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: kb, start: 'top bottom', end: 'center 55%', scrub: true } });
-  gsap.fromTo('.known__media img', { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1, ease: 'none', scrollTrigger: { trigger: kb, start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.timeline({ scrollTrigger: { trigger: kb, start: 'top 62%' } })
-    .fromTo('.known__line', { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.inOut' })
-    .fromTo('.known__tile', { yPercent: 115 }, { yPercent: 0, stagger: .12, duration: 1.2, ease: 'expo.out' }, '-=.55');
-
   /* ScrollTriggers must be created in document order so pin spacing is accounted for */
-  initBuild(api); initExplore(api); initSpot(api);
+  initExplore(api); initBuild(api);
 
   /* 08 why — skewed title rise, centre-out card bloom */
   gsap.fromTo('.why__title > span', { yPercent: 80, skewY: 7, autoAlpha: 0 }, { yPercent: 0, skewY: 0, autoAlpha: 1, stagger: .12, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.why', start: 'top 72%' } });
   gsap.fromTo('.why__aside > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.why', start: 'top 72%' } });
   gsap.fromTo('.why__card', { scale: .86, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: 'expo.out', stagger: { each: .08, from: 'center' }, scrollTrigger: { trigger: '.why__grid', start: 'top 84%' } });
-
-  /* 09 gallery — tiles unfold inside equal gutters, images drift gently */
-  $$('.gal__fig', R).forEach((f, i) => {
-    gsap.fromTo(f, { clipPath: 'inset(9% 9% 9% 9% round 16px)', autoAlpha: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', autoAlpha: 1, duration: 1.3, delay: (i % 3) * .08, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 92%' } });
-    gsap.fromTo($('img', f), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-  gsap.fromTo('.gal__t .g1', { xPercent: -6 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'center top', scrub: true } });
-  gsap.fromTo('.gal__t .g2', { xPercent: 6 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'center top', scrub: true } });
 
   initVoices(api); initFaq(api);
 
@@ -694,62 +626,6 @@ function initExplore(api) {
       api.on(stage, 'pointerleave', () => { if (live) { rx(0); ry(0); } });
     }
   }
-}
-
-/* 07 product spotlight */
-function initSpot(api) {
-  const sec = $('.spot', root); if (!sec) return;
-  const sd = spotData();
-  const grid = $('.spot__grid', sec), stage = $('.spot__stage', sec), card = $('.spot__card', sec), svg = $('.spot__svg', sec), det = $('.spot__detail', sec);
-  const hs = $$('.spot__hs', sec), labs = $$('.spot__lab', sec);
-  let cur = 0, ready = !G(), rq = 0;
-  const lines = () => {
-    cancelAnimationFrame(rq);
-    rq = requestAnimationFrame(() => {
-      if (innerWidth <= 1180) { svg.innerHTML = ''; return; }
-      const g = grid.getBoundingClientRect();
-      svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
-      svg.innerHTML = hs.map((h, i) => {
-        const a = h.getBoundingClientRect(), b = labs[i].getBoundingClientRect();
-        const x1 = a.left + a.width / 2 - g.left, y1 = a.top + a.height / 2 - g.top, x2 = b.right - g.left + 6, y2 = b.top + b.height / 2 - g.top;
-        const ex = x2 + Math.max(30, (x1 - x2) * .45);
-        return `<path class="${i === cur ? 'is-on' : ''}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${ex.toFixed(1)} ${y1.toFixed(1)} L${(ex - 24).toFixed(1)} ${y2.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
-      }).join('');
-    });
-  };
-  const set = i => {
-    cur = i;
-    hs.forEach((h, j) => { h.classList.toggle('is-on', j === i); h.setAttribute('aria-pressed', String(j === i)); });
-    labs.forEach((l, j) => { l.classList.toggle('is-on', j === i); l.setAttribute('aria-pressed', String(j === i)); });
-    const h = sd[i];
-    det.innerHTML = `<span class="num aqua">${pad2(i + 1)} / ${pad2(sd.length)}</span><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p><a class="link" href="${h.h}">${esc(h.l)} ${ARR}</a>`;
-    if (G()) gsap.fromTo(det.children, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .06, duration: .6, ease: 'expo.out' });
-    $$('path', svg).forEach((p, j) => p.classList.toggle('is-on', j === i));
-  };
-  [...hs, ...labs].forEach(b => {
-    const i = +b.dataset.i;
-    api.on(b, 'click', () => set(i));
-    api.on(b, 'pointerenter', e => { if (e.pointerType !== 'touch') set(i); });
-    api.on(b, 'focus', () => set(i));
-  });
-  set(0);
-  lines();
-  api.on(window, 'resize', lines);
-  if (G()) {
-    gsap.set(svg, { autoAlpha: 0 });
-    gsap.fromTo(card, { rotateY: -55, rotateX: 14, scale: .78, autoAlpha: 0, transformPerspective: 1300 }, {
-      rotateY: 0, rotateX: 0, scale: 1, autoAlpha: 1, duration: 1.9, ease: 'expo.out',
-      scrollTrigger: { trigger: stage, start: 'top 75%' }, onUpdate: lines,
-      onComplete: () => { ready = true; lines(); gsap.to(svg, { autoAlpha: 1, duration: .8 }); },
-    });
-    gsap.fromTo(labs, { x: -30, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: stage, start: 'top 70%' } });
-    if (FINE) {
-      const rx = gsap.quickTo(card, 'rotateX', { duration: .9, ease: 'power3' }), ry = gsap.quickTo(card, 'rotateY', { duration: .9, ease: 'power3' });
-      api.on(stage, 'pointermove', e => { if (!ready) return; const b = stage.getBoundingClientRect(); ry(((e.clientX - b.left) / b.width - .5) * 22); rx(((e.clientY - b.top) / b.height - .5) * -16); lines(); });
-      api.on(stage, 'pointerleave', () => { if (!ready) return; rx(0); ry(0); setTimeout(lines, 950); });
-    }
-  }
-  api.add(() => cancelAnimationFrame(rq));
 }
 
 /* 10 testimonials — cards fan in from a hand of three, quotes brighten word by word */
@@ -1776,10 +1652,10 @@ function initCursor() {
   addEventListener('pointermove', e => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); c.classList.remove('is-hidden'); }, { passive: true });
   html.addEventListener('mouseleave', () => c.classList.add('is-hidden'));
   document.addEventListener('pointerover', e => {
-    const v = e.target.closest('.pcard, .feat, .bl-card, .bl-feat, .gal__fig, .explore__stage');
+    const v = e.target.closest('.pcard, .feat, .bl-card, .bl-feat, .explore__stage');
     const l = e.target.closest('a, button, input, select, textarea, label, [role="tab"]');
     c.classList.toggle('is-view', !!v); c.classList.toggle('is-link', !v && !!l);
-    lab.textContent = v ? (v.classList.contains('gal__fig') ? 'Look' : 'View') : '';
+    lab.textContent = v ? 'View' : '';
   });
 }
 function initLenis() {

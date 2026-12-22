@@ -287,28 +287,6 @@ section{position:relative}
 .story__ico img{width:32px;height:32px}
 .story__card h3{font-size:clamp(1.2rem,1.5vw,1.45rem)}
 .story__card p{color:var(--on-dark);font-size:.95rem;line-height:1.6}
-.known{background:#fff;padding:clamp(80px,9vw,140px) 0}
-.known__top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(30px,4vw,54px)}
-.known__h{font-size:clamp(1.8rem,3.2vw,3.2rem);line-height:1.05;letter-spacing:-.035em;margin-top:18px;max-width:20ch}
-.known__txt{display:grid;gap:14px;color:var(--ink-2);font-size:.98rem}
-.known__band{position:relative;height:clamp(380px,38vw,540px);border-radius:20px;overflow:hidden;background:var(--navy);color:#fff;isolation:isolate}
-.known__media{position:absolute;inset:0}
-.known__media img{position:absolute;left:0;top:-8%;width:100%;height:116%;max-width:none;object-fit:cover}
-.known__band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,43,0) 30%,rgba(7,29,43,.88));pointer-events:none}
-.known__tiles{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr}
-.known__line{position:absolute;left:0;right:0;top:0;z-index:2;height:1px;background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform-origin:left}
-.known__tile{position:relative;display:grid;gap:10px;align-content:start;padding:clamp(22px,2.6vw,36px) clamp(22px,3vw,44px);overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
-.known__tile+.known__tile{border-left:1px solid rgba(255,255,255,.16)}
-.known__tile::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--aqua);transform:translateY(101%);transition:transform .6s var(--ease)}
-.known__tile:hover,.known__tile:focus-visible{color:var(--navy)}
-.known__tile:hover::before,.known__tile:focus-visible::before{transform:none}
-.known__tile .num{color:var(--aqua);transition:color .5s}
-.known__tile h3{font:500 clamp(1.3rem,2.2vw,2.2rem)/1.12 var(--f-d);letter-spacing:-.03em}
-.known__tile h3 span{display:block;font-weight:300;color:var(--aqua-soft);transition:color .5s}
-.known__tile:hover .num,.known__tile:hover h3 span,.known__tile:focus-visible h3 span{color:var(--ocean)}
-.known__go{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--f-b)}
-.known__go svg{width:16px;height:16px;transition:transform .5s var(--ease)}
-.known__tile:hover .known__go svg{transform:translateX(5px)}
 .build{position:relative;background:var(--navy);color:#fff;overflow:hidden}
 .build__pin{position:relative;height:100vh;min-height:600px}
 .build__canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -381,70 +359,22 @@ section{position:relative}
 .explore__chips a:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .explore__btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
 .explore__intro{min-height:7.5em}
-.spot{background:radial-gradient(120% 90% at 50% 40%,#0b4a6e 0%,var(--ocean) 38%,#042437 100%);color:#fff;overflow:hidden}
-.spot.sec{padding:clamp(70px,8vw,120px) 0}
-.spot__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(20px,3vw,50px);align-items:center}
-.spot__intro{display:grid;gap:22px}
-.spot__stage{position:relative;aspect-ratio:1;perspective:1300px;width:100%;max-width:500px;justify-self:center}
-.spot__light{position:absolute;inset:-18%;border-radius:50%;background:conic-gradient(from 0deg,rgba(32,187,208,0),rgba(32,187,208,.35),rgba(255,255,255,.08),rgba(32,187,208,0) 40%,rgba(32,187,208,.22) 70%,rgba(32,187,208,0));filter:blur(40px);animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spot__floor{position:absolute;left:10%;right:10%;bottom:4%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(143,227,238,.3),transparent);filter:blur(6px)}
-.spot__card{position:absolute;inset:6%;transform-style:preserve-3d;will-change:transform}
-.spot__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(0,0,0,.45));transform:translateZ(40px)}
-.spot__hs{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;transform:translateZ(80px);display:grid;place-items:center;z-index:3}
-.spot__hs::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--aqua);animation:pulse 2.4s var(--ease) infinite}
-.spot__hs::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 5px rgba(32,187,208,.25);transition:transform .4s var(--ease),background-color .3s,box-shadow .4s}
-.spot__hs:hover::after,.spot__hs.is-on::after{background:#fff;transform:scale(1.25);box-shadow:0 0 0 7px rgba(32,187,208,.4),0 0 22px rgba(32,187,208,.9)}
-.spot__tip{position:absolute;left:calc(100% + 6px);top:50%;transform:translate(-6px,-50%);white-space:nowrap;padding:8px 12px;border-radius:999px;background:rgba(7,29,43,.86);border:1px solid rgba(32,187,208,.6);font:600 12px/1 var(--f-b);letter-spacing:.03em;color:#fff;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--ease)}
-.spot__tip.is-l{left:auto;right:calc(100% + 6px);transform:translate(6px,-50%)}
-.spot__hs:hover .spot__tip,.spot__hs:focus-visible .spot__tip,.spot__hs.is-on .spot__tip{opacity:1;transform:translate(0,-50%)}
-@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
-.spot__svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
-.spot__svg path{fill:none;stroke:rgba(32,187,208,.55);stroke-width:1}
-.spot__svg path.is-on{stroke:var(--aqua);stroke-width:1.5}
-.spot__labels{display:grid;gap:6px}
-.spot__lab{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.08);text-align:left;color:rgba(255,255,255,.66);transition:color .35s,background-color .35s,border-color .35s,box-shadow .35s}
-.spot__lab b{font:500 11px/1.5 var(--f-b);letter-spacing:.14em;color:var(--aqua)}
-.spot__lab span{font:600 1.05rem/1.3 var(--f-d)}
-.spot__lab:hover{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
-.spot__lab.is-on{color:#fff;background:rgba(32,187,208,.14);border-color:rgba(32,187,208,.55);box-shadow:inset 3px 0 0 var(--aqua)}
-.spot__detail{min-height:170px;padding:22px 22px 24px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(32,187,208,.4)}
-.spot__detail h3{font-size:1.4rem;margin-bottom:12px}
-.spot__detail p{color:var(--on-dark);font-size:.98rem}
-.spot__detail .link{margin-top:14px;color:var(--aqua)}
-.why{background:var(--navy);color:#fff;padding:clamp(80px,9vw,140px) 0}
+.why{background:#fff;color:var(--ink);padding:clamp(80px,9vw,140px) 0}
 .why__head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(34px,4.5vw,60px)}
 .why__title{font-size:clamp(2.1rem,4.3vw,4.5rem);line-height:1.02;letter-spacing:-.05em;font-weight:600;margin-top:18px}
 .why__title>span{display:inline-block}
-.why__title .aqua{font-weight:300}
+.why__title .aqua{font-weight:300;color:var(--aqua-deep)}
 .why__aside{display:grid;gap:18px;justify-items:start}
 .why__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.why__card{position:relative;display:grid;gap:12px;align-content:start;padding:30px 28px 32px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);overflow:hidden;isolation:isolate;transition:border-color .5s,background-color .5s}
-.why__card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(32,187,208,.24),rgba(32,187,208,0) 65%);opacity:0;transition:opacity .5s}
-.why__card:hover{border-color:rgba(32,187,208,.5);background:rgba(255,255,255,.05)}
+.why__card{position:relative;display:grid;gap:12px;align-content:start;padding:30px 28px 32px;border-radius:16px;background:var(--mist);border:1px solid var(--line);overflow:hidden;isolation:isolate;transition:border-color .5s,background-color .5s}
+.why__card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(32,187,208,.2),rgba(32,187,208,0) 65%);opacity:0;transition:opacity .5s}
+.why__card:hover{border-color:rgba(32,187,208,.6);background:#fff;box-shadow:0 26px 50px -30px rgba(6,59,92,.45)}
 .why__card:hover::before{opacity:1}
-.why__n{font:300 2.5rem/1 var(--f-d);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(32,187,208,.75);transition:color .5s}
-.why__card:hover .why__n{color:var(--aqua)}
+.why__n{font:300 2.5rem/1 var(--f-d);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--aqua-deep);transition:color .5s}
+.why__card:hover .why__n{color:var(--aqua-deep)}
 .why__card h3{font-size:clamp(1.15rem,1.4vw,1.35rem)}
-.why__card p{color:var(--on-dark);font-size:.95rem;line-height:1.6}
-.gal{background:#fff;padding:clamp(70px,8vw,120px) 0}
-.gal__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 30px;margin-bottom:clamp(26px,3vw,40px)}
-.gal__t{font-size:clamp(2.2rem,4.6vw,4.8rem);line-height:.98;letter-spacing:-.045em}
-.gal__t span{display:block}
-.gal__note{max-width:38ch;color:var(--ink-2)}
-.gal__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,250px);gap:12px}
-.gal__fig{position:relative;margin:0;overflow:hidden;border-radius:10px;background:var(--mist)}
-.gal__fig img{position:absolute;left:0;top:-7%;width:100%;height:114%;max-width:none;object-fit:cover;transition:scale 1.2s var(--ease),filter .8s}
-.gal__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,29,43,0) 55%,rgba(7,29,43,.6));opacity:0;transition:opacity .5s;pointer-events:none}
-.gal__fig figcaption{position:absolute;left:14px;bottom:12px;z-index:2;font:600 10.5px/1.2 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
-.gal__fig:hover img{scale:1.06;filter:saturate(1.15) contrast(1.04)}
-.gal__fig:hover::after,.gal__fig:hover figcaption{opacity:1}
-.gal__fig:hover figcaption{transform:none}
-.gal__fig--1{grid-column:1/7;grid-row:span 2}
-.gal__fig--2,.gal__fig--4{grid-column:7/10}
-.gal__fig--3,.gal__fig--5{grid-column:10/13}
-.gal__fig--6{grid-column:1/7}
-.gal__fig--7{grid-column:7/13}
+.why__card p{color:var(--ink-2);font-size:.95rem;line-height:1.6}
+.why__aside .lead{color:var(--ink-2)}
 .voices{background:radial-gradient(80% 70% at 15% 0%,#0b4a6e 0%,var(--ocean) 45%,#04293f 100%);color:#fff;padding:clamp(70px,8vw,120px) 0}
 .voices__head{display:grid;gap:16px;justify-items:start;margin-bottom:clamp(30px,4vw,52px)}
 .voices__h{font-size:clamp(1.9rem,3.4vw,3.4rem);letter-spacing:-.035em;line-height:1.04}
@@ -551,7 +481,6 @@ section{position:relative}
 .crumbs li:last-child{color:var(--aqua)}
 .light .crumbs{color:var(--ink-3)}
 .light .crumbs li:last-child{color:var(--aqua-deep)}
-.gal .aqua{color:var(--aqua-deep)}
 .prose{display:grid;gap:20px;font-size:1.07rem;color:var(--ink-2);max-width:72ch}
 .prose h2{font-size:clamp(1.5rem,2.3vw,2.2rem);color:var(--ink);margin-top:28px}
 .prose h3{font-size:clamp(1.15rem,1.5vw,1.4rem);color:var(--ink);margin-top:12px}
@@ -730,7 +659,6 @@ section{position:relative}
 .nf b{display:block;font:300 clamp(6rem,20vw,16rem)/.8 var(--f-d);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px var(--aqua)}
 .hdr.is-solid::before{opacity:1}
 .nav__l.is-current span::after{transform:scaleX(1);transform-origin:left}
-.spot__grid{position:relative}
 .build__panel{top:42%}
 .curtain{position:absolute;inset:0;z-index:2;background:var(--aqua);transform-origin:top;transform:scaleY(0);pointer-events:none}
 .mosaic{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat(8,1fr);pointer-events:none}
@@ -746,8 +674,6 @@ noscript .ns{padding:120px var(--pad);background:var(--navy);color:#fff}
 .burger{display:block}
 .explore__ui{grid-template-columns:240px minmax(0,1fr);}
 .explore__info{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start}
-.spot__grid{grid-template-columns:1fr 1fr}
-.spot__intro{grid-column:1/-1}
 .why__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ftr__top{grid-template-columns:1fr 1fr}
 .pgrid{grid-template-columns:repeat(3,1fr)}
@@ -758,7 +684,7 @@ noscript .ns{padding:120px var(--pad);background:var(--navy);color:#fff}
 :root{--hh:72px}
 .hero__content .wrap{grid-template-columns:1fr}
 .hero__aside{justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:space-between}
-.pillars__head,.story__top,.known__top,.why__head,.faq__grid,.contact__grid,.ab-hero,.ab-media,.chero,.pd,.st-hero,.art,.bl-feat{grid-template-columns:1fr}
+.pillars__head,.story__top,.why__head,.faq__grid,.contact__grid,.ab-hero,.ab-media,.chero,.pd,.st-hero,.art,.bl-feat{grid-template-columns:1fr}
 .build__panel{left:var(--pad)!important;right:var(--pad)!important;width:auto;top:auto;bottom:118px;transform:none}
 .build__step{position:absolute;inset:auto 0 0 0;background:rgba(7,29,43,.78);padding:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);gap:8px}
 .build__step p{font-size:.92rem}
@@ -776,23 +702,13 @@ noscript .ns{padding:120px var(--pad);background:var(--navy);color:#fff}
 .explore__info h3{font-size:1.6rem}
 .explore__intro{min-height:0}
 .explore__big{font-size:3rem}
-.spot__grid{grid-template-columns:1fr}
-.spot__stage{max-width:520px;width:100%;margin:0 auto}
 .faq__a p{padding:0 0 26px 0}
 .pillars__cards,.voices__cards{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 10px;scroll-padding:0 var(--pad);scrollbar-width:none}
 .pillars__cards::-webkit-scrollbar,.voices__cards::-webkit-scrollbar{display:none}
 .pillars__card,.vcard{flex:0 0 min(82vw,380px);scroll-snap-align:start}
 .story__mosaic{height:min(78vw,440px)}
 .story__cards{grid-template-columns:1fr}
-.known__band{height:auto;min-height:480px;display:flex;align-items:flex-end}
-.known__tiles{position:relative;grid-template-columns:1fr;width:100%}
-.known__tile+.known__tile{border-left:0;border-top:1px solid rgba(255,255,255,.16)}
-.gal__grid{grid-template-columns:1fr 1fr;grid-auto-rows:40vw;gap:8px}
-.gal__fig[class*="gal__fig--"]{grid-column:auto;grid-row:auto}
-.gal__fig--1{grid-column:1/-1!important;grid-row:span 1}
-.gal__fig figcaption,.gal__fig::after{display:none}
 .explore__list button::before{display:none}
-.spot__hs .spot__tip{display:none}
 .ftr__top{grid-template-columns:1fr 1fr}
 .ftr__brand{grid-column:1/-1}
 .ab-row{grid-template-columns:60px 1fr}
@@ -1164,16 +1080,6 @@ function exploreInfo(i) {
     <div class="explore__btns"><a class="btn btn--navy" href="/products/${c.slug}">View ${c.products.length} products ${ARR}</a></div>`;
 }
 
-function spotData() {
-  const mp = P['filter-multiport-valve'], md = P['filtration-media-sand'];
-  return [
-    { x: 53.5, y: 14.5, t: 'Pressure Gauge', d: 'Pool filters should be cleaned or backwashed once a week, or whenever the pressure gauge rises 8–10 psi above normal.', h: '/products/pool-filters', l: 'Swimming pool filters' },
-    { x: 27, y: 38, t: 'Multiport Valve', d: mp ? sent(mp.intro[0], 1) : '', h: mp ? prodHref(mp) : '/products/pool-filters', l: 'Filter multiport valve' },
-    { x: 71, y: 48, t: 'Filter Tank', d: sent(CAT['pool-filters'].intro[0], 1), h: '/products/pool-filters/top-mount-sand-filter', l: 'Top mount sand filter' },
-    { x: 60, y: 66, t: 'Filtration Media', d: md ? sent(md.intro[0], 1) : '', h: md ? prodHref(md) : '/products/pool-filters', l: 'Filtration media' },
-  ];
-}
-
 function buildStaticHTML() {
   return `<div class="build__static"><div class="wrap">${SV.map((s, i) => `
     <article class="cn-stage"><span class="cn-stage__n">${pad2(i + 1)}</span>
@@ -1183,8 +1089,6 @@ function buildStaticHTML() {
 }
 
 function homeHTML() {
-  const sd = spotData();
-  const gal = ['ring', 'ladder', 'slide', 'family', 'garden', 'relax', 'waterfall'];
   const pillars = [
     [M.equipments, ALT.equipments, 'Manufacturers', 'We manufacture high-quality swimming pool equipment, including pool filters, fittings, and accessories that ensure crystal-clear, hygienic water for every pool.', '/products/pool-filters', 'Pool filters'],
     [M.range, ALT.range, 'Suppliers', 'As a trusted supplier, we provide a complete range of energy-efficient swimming pool products like pool pumps, pool filters, and accessories for residential and commercial projects.', '/products/pool-pumps', 'Pool pumps'],
@@ -1245,17 +1149,18 @@ function homeHTML() {
 </div></section>
 </div>
 
-<section class="known" aria-labelledby="kn-h"><div class="wrap">
-  <div class="known__top">
-    <div><p class="eyebrow">What we are known for</p><h2 id="kn-h" class="known__h">Get complete swimming pool construction &amp; equipment solutions.</h2></div>
-    <div class="known__txt"><p>${esc(KNOWN[0])}</p><p>${esc(KNOWN[2])}</p></div>
-  </div>
-  <div class="known__band">
-    <div class="known__media">${img(M.underwater, ALT.underwater, { sizes: '100vw' })}</div>
-    <div class="known__tiles"><i class="known__line" aria-hidden="true"></i>
-      <a class="known__tile" href="/products"><span class="num">01</span><h3>Full Range of <span>Swimming Pool Equipment</span></h3><span class="known__go">Explore Products ${ARR}</span></a>
-      <a class="known__tile" href="/services/swimming-pool-construction"><span class="num">02</span><h3>Swimming Pool <span>Construction Services</span></h3><span class="known__go">Construction ${ARR}</span></a>
+<section class="explore sec" aria-labelledby="ex-h"><div class="wrap">
+  <div class="explore__head"><div><p class="eyebrow">Product universe</p><h2 id="ex-h" class="h-l" style="margin-top:20px">Sixteen categories of swimming pool equipment.</h2></div>
+    <a class="btn btn--navy magnetic" href="/products">All products ${ARR}</a></div>
+  <div class="explore__ui">
+    <div class="explore__list" role="tablist" aria-label="Product categories" data-lenis-prevent>
+      ${CATS.map((c, i) => `<button type="button" role="tab" id="ex-t${i}" aria-controls="ex-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${pad2(i + 1)}</small>${esc(c.name)}</button>`).join('')}
     </div>
+    <div class="explore__stage"><div class="explore__prog" aria-hidden="true"><i style="transform:scaleY(${1 / CATS.length})"></i></div><div class="explore__depth" aria-hidden="true"></div>
+      <span class="explore__big" aria-hidden="true"><b>01</b></span>
+      <div class="explore__img">${img(CATS[0].img, catImgAlt(CATS[0]), { sizes: '(max-width:900px) 90vw, 520px' })}</div>
+      <div class="explore__glare" aria-hidden="true"></div><i class="explore__scan" aria-hidden="true"></i></div>
+    <div class="explore__info" id="ex-panel" role="tabpanel" aria-live="polite">${exploreInfo(0)}</div>
   </div>
 </div></section>
 
@@ -1272,53 +1177,14 @@ function homeHTML() {
   ${buildStaticHTML()}
 </div></section>
 
-<section class="explore sec" aria-labelledby="ex-h"><div class="wrap">
-  <div class="explore__head"><div><p class="eyebrow">Product universe</p><h2 id="ex-h" class="h-l" style="margin-top:20px">Sixteen categories of swimming pool equipment.</h2></div>
-    <a class="btn btn--navy magnetic" href="/products">All products ${ARR}</a></div>
-  <div class="explore__ui">
-    <div class="explore__list" role="tablist" aria-label="Product categories" data-lenis-prevent>
-      ${CATS.map((c, i) => `<button type="button" role="tab" id="ex-t${i}" aria-controls="ex-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${pad2(i + 1)}</small>${esc(c.name)}</button>`).join('')}
-    </div>
-    <div class="explore__stage"><div class="explore__prog" aria-hidden="true"><i style="transform:scaleY(${1 / CATS.length})"></i></div><div class="explore__depth" aria-hidden="true"></div>
-      <span class="explore__big" aria-hidden="true"><b>01</b></span>
-      <div class="explore__img">${img(CATS[0].img, catImgAlt(CATS[0]), { sizes: '(max-width:900px) 90vw, 520px' })}</div>
-      <div class="explore__glare" aria-hidden="true"></div><i class="explore__scan" aria-hidden="true"></i></div>
-    <div class="explore__info" id="ex-panel" role="tabpanel" aria-live="polite">${exploreInfo(0)}</div>
-  </div>
-</div></section>
-
-<section class="spot sec on-dark" aria-labelledby="sp-h"><div class="wrap spot__grid">
-  <svg class="spot__svg" aria-hidden="true"></svg>
-  <div class="spot__intro"><p class="eyebrow">Product spotlight</p>
-    <h2 id="sp-h" class="h-m">Inside a fibreglass sand filter.</h2>
-    <p class="lead">The filter is the heart of every swimming pool circulation system. Explore its key parts.</p>
-    <div class="spot__labels">${sd.map((h, i) => `<button type="button" class="spot__lab${i ? '' : ' is-on'}" data-i="${i}"><b>${pad2(i + 1)}</b><span>${esc(h.t)}</span></button>`).join('')}</div>
-  </div>
-  <div class="spot__stage">
-    <div class="spot__light" aria-hidden="true"></div><div class="spot__floor" aria-hidden="true"></div>
-    <div class="spot__card">${img(M.filter, ALT.filter, { sizes: '(max-width:900px) 90vw, 40vw' })}
-      ${sd.map((h, i) => `<button type="button" class="spot__hs${i ? '' : ' is-on'}" data-i="${i}" style="left:${h.x}%;top:${h.y}%" aria-label="${esc(h.t)}"><span class="spot__tip${h.x > 60 ? ' is-l' : ''}" aria-hidden="true">${esc(h.t)}</span></button>`).join('')}
-    </div>
-  </div>
-  <div class="spot__detail" aria-live="polite"></div>
-</div></section>
-
-<section class="why on-dark" aria-labelledby="wy-h"><div class="wrap">
+<section class="why" aria-labelledby="wy-h"><div class="wrap">
   <div class="why__head">
     <div><p class="eyebrow">Why choose us</p>
       <h2 id="wy-h" class="why__title"><span>Expertise.</span> <span>Commitment.</span> <span class="aqua">Innovation.</span></h2></div>
     <div class="why__aside"><p class="lead">We combine expertise, commitment, and innovation to deliver superior solutions.</p>
-      <a class="link aqua" href="/why-choose-us">Why choose Blue Aid ${ARR}</a></div>
+      <a class="link" href="/why-choose-us">Why choose Blue Aid ${ARR}</a></div>
   </div>
   <div class="why__grid">${WHY.map((w, i) => `<article class="why__card"><span class="why__n">${pad2(i + 1)}</span><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></article>`).join('')}</div>
-</div></section>
-
-<section class="gal" aria-labelledby="gl-h"><div class="wrap">
-  <div class="gal__head">
-    <h2 id="gl-h" class="gal__t"><span class="g1">The art &amp;</span> <span class="g2 aqua thin">engineering of water.</span></h2>
-    <p class="gal__note">Water, light and form — the spaces every Blue Aid product and pool is made for.</p>
-  </div>
-  <div class="gal__grid">${gal.map((k, i) => `<figure class="gal__fig gal__fig--${i + 1}">${img(M[k], ALT[k], { sizes: i === 0 || i > 4 ? '(max-width:900px) 100vw, 50vw' : '(max-width:900px) 50vw, 25vw' })}<figcaption>${esc(ALT[k])}</figcaption></figure>`).join('')}</div>
 </div></section>
 
 <section class="voices on-dark" aria-labelledby="vc-h"><div class="wrap">
@@ -1454,7 +1320,7 @@ function initHome(api) {
     api.on(c, 'pointerleave', () => { mosaic.classList.remove('has-hl'); f.classList.remove('is-hl'); });
   });
 
-  if (!g) { initBuild(api); initExplore(api); initSpot(api); initFaq(api); return; }
+  if (!g) { initExplore(api); initBuild(api); initFaq(api); return; }
 
   /* 01 hero — loader-synced mask reveal, word rise, buttons wiped in place, then scroll clip */
   const hero = $('.hero', R), media = $('.hero__media', R);
@@ -1506,31 +1372,13 @@ function initHome(api) {
   gsap.fromTo('.story__line', { scaleX: 0 }, { scaleX: 1, stagger: .12, duration: 1.4, delay: .3, ease: 'expo.inOut', scrollTrigger: { ...scTr } });
   gsap.fromTo('.story__ico', { rotate: -120, scale: 0 }, { rotate: 0, scale: 1, stagger: .12, duration: 1.2, delay: .35, ease: 'back.out(1.6)', scrollTrigger: { ...scTr } });
 
-  /* 04 known for — heading wipe, band opens out of an inset frame, tiles surface along an aqua rule */
-  const kb = $('.known__band', R);
-  gsap.fromTo('.known__h', { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% 0% -10% 0%)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.known', start: 'top 72%' } });
-  gsap.fromTo('.known__txt p', { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.known', start: 'top 72%' } });
-  gsap.fromTo(kb, { clipPath: 'inset(0% 8% 0% 8% round 32px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: kb, start: 'top bottom', end: 'center 55%', scrub: true } });
-  gsap.fromTo('.known__media img', { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1, ease: 'none', scrollTrigger: { trigger: kb, start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.timeline({ scrollTrigger: { trigger: kb, start: 'top 62%' } })
-    .fromTo('.known__line', { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.inOut' })
-    .fromTo('.known__tile', { yPercent: 115 }, { yPercent: 0, stagger: .12, duration: 1.2, ease: 'expo.out' }, '-=.55');
-
   /* ScrollTriggers must be created in document order so pin spacing is accounted for */
-  initBuild(api); initExplore(api); initSpot(api);
+  initExplore(api); initBuild(api);
 
   /* 08 why — skewed title rise, centre-out card bloom */
   gsap.fromTo('.why__title > span', { yPercent: 80, skewY: 7, autoAlpha: 0 }, { yPercent: 0, skewY: 0, autoAlpha: 1, stagger: .12, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.why', start: 'top 72%' } });
   gsap.fromTo('.why__aside > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.why', start: 'top 72%' } });
   gsap.fromTo('.why__card', { scale: .86, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: 'expo.out', stagger: { each: .08, from: 'center' }, scrollTrigger: { trigger: '.why__grid', start: 'top 84%' } });
-
-  /* 09 gallery — tiles unfold inside equal gutters, images drift gently */
-  $$('.gal__fig', R).forEach((f, i) => {
-    gsap.fromTo(f, { clipPath: 'inset(9% 9% 9% 9% round 16px)', autoAlpha: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', autoAlpha: 1, duration: 1.3, delay: (i % 3) * .08, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 92%' } });
-    gsap.fromTo($('img', f), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-  gsap.fromTo('.gal__t .g1', { xPercent: -6 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'center top', scrub: true } });
-  gsap.fromTo('.gal__t .g2', { xPercent: 6 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'center top', scrub: true } });
 
   initVoices(api); initFaq(api);
 
@@ -1637,62 +1485,6 @@ function initExplore(api) {
       api.on(stage, 'pointerleave', () => { if (live) { rx(0); ry(0); } });
     }
   }
-}
-
-/* 07 product spotlight */
-function initSpot(api) {
-  const sec = $('.spot', root); if (!sec) return;
-  const sd = spotData();
-  const grid = $('.spot__grid', sec), stage = $('.spot__stage', sec), card = $('.spot__card', sec), svg = $('.spot__svg', sec), det = $('.spot__detail', sec);
-  const hs = $$('.spot__hs', sec), labs = $$('.spot__lab', sec);
-  let cur = 0, ready = !G(), rq = 0;
-  const lines = () => {
-    cancelAnimationFrame(rq);
-    rq = requestAnimationFrame(() => {
-      if (innerWidth <= 1180) { svg.innerHTML = ''; return; }
-      const g = grid.getBoundingClientRect();
-      svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
-      svg.innerHTML = hs.map((h, i) => {
-        const a = h.getBoundingClientRect(), b = labs[i].getBoundingClientRect();
-        const x1 = a.left + a.width / 2 - g.left, y1 = a.top + a.height / 2 - g.top, x2 = b.right - g.left + 6, y2 = b.top + b.height / 2 - g.top;
-        const ex = x2 + Math.max(30, (x1 - x2) * .45);
-        return `<path class="${i === cur ? 'is-on' : ''}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${ex.toFixed(1)} ${y1.toFixed(1)} L${(ex - 24).toFixed(1)} ${y2.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
-      }).join('');
-    });
-  };
-  const set = i => {
-    cur = i;
-    hs.forEach((h, j) => { h.classList.toggle('is-on', j === i); h.setAttribute('aria-pressed', String(j === i)); });
-    labs.forEach((l, j) => { l.classList.toggle('is-on', j === i); l.setAttribute('aria-pressed', String(j === i)); });
-    const h = sd[i];
-    det.innerHTML = `<span class="num aqua">${pad2(i + 1)} / ${pad2(sd.length)}</span><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p><a class="link" href="${h.h}">${esc(h.l)} ${ARR}</a>`;
-    if (G()) gsap.fromTo(det.children, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .06, duration: .6, ease: 'expo.out' });
-    $$('path', svg).forEach((p, j) => p.classList.toggle('is-on', j === i));
-  };
-  [...hs, ...labs].forEach(b => {
-    const i = +b.dataset.i;
-    api.on(b, 'click', () => set(i));
-    api.on(b, 'pointerenter', e => { if (e.pointerType !== 'touch') set(i); });
-    api.on(b, 'focus', () => set(i));
-  });
-  set(0);
-  lines();
-  api.on(window, 'resize', lines);
-  if (G()) {
-    gsap.set(svg, { autoAlpha: 0 });
-    gsap.fromTo(card, { rotateY: -55, rotateX: 14, scale: .78, autoAlpha: 0, transformPerspective: 1300 }, {
-      rotateY: 0, rotateX: 0, scale: 1, autoAlpha: 1, duration: 1.9, ease: 'expo.out',
-      scrollTrigger: { trigger: stage, start: 'top 75%' }, onUpdate: lines,
-      onComplete: () => { ready = true; lines(); gsap.to(svg, { autoAlpha: 1, duration: .8 }); },
-    });
-    gsap.fromTo(labs, { x: -30, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: stage, start: 'top 70%' } });
-    if (FINE) {
-      const rx = gsap.quickTo(card, 'rotateX', { duration: .9, ease: 'power3' }), ry = gsap.quickTo(card, 'rotateY', { duration: .9, ease: 'power3' });
-      api.on(stage, 'pointermove', e => { if (!ready) return; const b = stage.getBoundingClientRect(); ry(((e.clientX - b.left) / b.width - .5) * 22); rx(((e.clientY - b.top) / b.height - .5) * -16); lines(); });
-      api.on(stage, 'pointerleave', () => { if (!ready) return; rx(0); ry(0); setTimeout(lines, 950); });
-    }
-  }
-  api.add(() => cancelAnimationFrame(rq));
 }
 
 /* 10 testimonials — cards fan in from a hand of three, quotes brighten word by word */
@@ -2719,10 +2511,10 @@ function initCursor() {
   addEventListener('pointermove', e => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); c.classList.remove('is-hidden'); }, { passive: true });
   html.addEventListener('mouseleave', () => c.classList.add('is-hidden'));
   document.addEventListener('pointerover', e => {
-    const v = e.target.closest('.pcard, .feat, .bl-card, .bl-feat, .gal__fig, .explore__stage');
+    const v = e.target.closest('.pcard, .feat, .bl-card, .bl-feat, .explore__stage');
     const l = e.target.closest('a, button, input, select, textarea, label, [role="tab"]');
     c.classList.toggle('is-view', !!v); c.classList.toggle('is-link', !v && !!l);
-    lab.textContent = v ? (v.classList.contains('gal__fig') ? 'Look' : 'View') : '';
+    lab.textContent = v ? 'View' : '';
   });
 }
 function initLenis() {
