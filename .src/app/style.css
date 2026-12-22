@@ -193,7 +193,7 @@ section{position:relative}
 .hero__media>img,.hero__video{position:absolute;left:-4%;top:-4%;width:108%;max-width:none;height:108%;object-fit:cover;will-change:transform}
 .hero__poster{opacity:0}
 .hero.no-video .hero__poster{opacity:1}
-.hero__video{opacity:0;transition:opacity .9s var(--ease);filter:blur(7px) saturate(1.1)}
+.hero__video{opacity:0;filter:blur(7px) saturate(1.1)}
 .hero__video.is-on{opacity:1}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,43,.62) 0%,rgba(7,29,43,.08) 30%,rgba(7,29,43,.2) 55%,rgba(7,29,43,.94) 100%),linear-gradient(90deg,rgba(7,29,43,.9) 0%,rgba(7,29,43,.72) 34%,rgba(7,29,43,0) 68%)}
 .caustics{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
@@ -710,11 +710,21 @@ noscript .ns{padding:120px var(--pad);background:var(--navy);color:#fff}
 }
 @media (max-width:900px){
   :root{--hh:72px}
+  .hero__video,.hero .caustics,.hero__sheen{display:none}
+  .story{box-shadow:none}
+  .pillars__n{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,29,43,.7)}
+  .pillars__dim{will-change:opacity}
+  .story__fig img{top:0;height:100%}
+  .hero__poster{opacity:1}
+  .hero__media>img{left:0;top:0;width:100%;height:100%;will-change:auto;object-position:52% 60%}
+  .hero__shade{background:linear-gradient(180deg,rgba(7,29,43,.72) 0%,rgba(7,29,43,.38) 35%,rgba(7,29,43,.55) 60%,rgba(7,29,43,.95) 100%)}
   .hero__content .wrap{grid-template-columns:1fr}
   .hero__aside{justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:space-between}
   .pillars__head,.story__top,.why__head,.faq__grid,.contact__grid,.ab-hero,.ab-media,.chero,.pd,.st-hero,.art,.bl-feat{grid-template-columns:1fr}
   .build__panel{left:var(--pad)!important;right:var(--pad)!important;width:auto;top:auto;bottom:118px;transform:none}
-  .build__step{position:absolute;inset:auto 0 0 0;background:rgba(7,29,43,.78);padding:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);gap:8px}
+  .build__step{position:absolute;inset:auto 0 0 0;background:rgba(7,29,43,.9);padding:18px;-webkit-backdrop-filter:none;backdrop-filter:none;gap:8px}
+  .build__grid{-webkit-mask-image:none;mask-image:none;opacity:.6}
+  .build__canvas{transform:translateZ(0)}
   .build__step p{font-size:.92rem}
   .build__photo{width:120px;top:calc(var(--hh) + 96px)}
   .build__ticks li{font-size:0}

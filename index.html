@@ -209,7 +209,7 @@ section{position:relative}
 .hero__media>img,.hero__video{position:absolute;left:-4%;top:-4%;width:108%;max-width:none;height:108%;object-fit:cover;will-change:transform}
 .hero__poster{opacity:0}
 .hero.no-video .hero__poster{opacity:1}
-.hero__video{opacity:0;transition:opacity .9s var(--ease);filter:blur(7px) saturate(1.1)}
+.hero__video{opacity:0;filter:blur(7px) saturate(1.1)}
 .hero__video.is-on{opacity:1}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,29,43,.62) 0%,rgba(7,29,43,.08) 30%,rgba(7,29,43,.2) 55%,rgba(7,29,43,.94) 100%),linear-gradient(90deg,rgba(7,29,43,.9) 0%,rgba(7,29,43,.72) 34%,rgba(7,29,43,0) 68%)}
 .caustics{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
@@ -682,11 +682,21 @@ noscript .ns{padding:120px var(--pad);background:var(--navy);color:#fff}
 }
 @media (max-width:900px){
 :root{--hh:72px}
+.hero__video,.hero .caustics,.hero__sheen{display:none}
+.story{box-shadow:none}
+.pillars__n{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(7,29,43,.7)}
+.pillars__dim{will-change:opacity}
+.story__fig img{top:0;height:100%}
+.hero__poster{opacity:1}
+.hero__media>img{left:0;top:0;width:100%;height:100%;will-change:auto;object-position:52% 60%}
+.hero__shade{background:linear-gradient(180deg,rgba(7,29,43,.72) 0%,rgba(7,29,43,.38) 35%,rgba(7,29,43,.55) 60%,rgba(7,29,43,.95) 100%)}
 .hero__content .wrap{grid-template-columns:1fr}
 .hero__aside{justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:space-between}
 .pillars__head,.story__top,.why__head,.faq__grid,.contact__grid,.ab-hero,.ab-media,.chero,.pd,.st-hero,.art,.bl-feat{grid-template-columns:1fr}
 .build__panel{left:var(--pad)!important;right:var(--pad)!important;width:auto;top:auto;bottom:118px;transform:none}
-.build__step{position:absolute;inset:auto 0 0 0;background:rgba(7,29,43,.78);padding:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);gap:8px}
+.build__step{position:absolute;inset:auto 0 0 0;background:rgba(7,29,43,.9);padding:18px;-webkit-backdrop-filter:none;backdrop-filter:none;gap:8px}
+.build__grid{-webkit-mask-image:none;mask-image:none;opacity:.6}
+.build__canvas{transform:translateZ(0)}
 .build__step p{font-size:.92rem}
 .build__photo{width:120px;top:calc(var(--hh) + 96px)}
 .build__ticks li{font-size:0}
@@ -874,7 +884,7 @@ const FORM_ENDPOINT = '';
 const EMAIL = 'laxmi_enterprises2000@yahoo.com';
 const WA = '919355999139';
 const PHONES = ['+91-9257040036', '+91 9355999062', '+91 9355999139', '+91 9355999424', '+91 9355999068'];
-const VIDEO = { lg: '/assets/video/hero-1280.mp4', sm: '/assets/video/hero-854.mp4', origin: 'https://blueaid.in/banner/Banner.mp4' };
+const VIDEO = { lg: '/assets/video/hero-1280.mp4', origin: 'https://blueaid.in/banner/Banner.mp4' };
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 
 const root = document.getElementById('app');
@@ -1098,7 +1108,7 @@ function homeHTML() {
   return `
 <section class="hero" aria-label="Introduction">
   <div class="hero__media">
-    ${img(M.pumphouse, ALT.pumphouse, { eager: true, sizes: '100vw', cls: 'hero__poster' })}
+    ${isMob() ? img(M.ring, ALT.ring, { eager: true, sizes: '100vw', cls: 'hero__poster' }) : img(M.pumphouse, ALT.pumphouse, { eager: true, sizes: '100vw', cls: 'hero__poster' })}
     <video class="hero__video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <canvas class="caustics" aria-hidden="true"></canvas>
     <div class="hero__sheen" aria-hidden="true"></div>
@@ -1298,14 +1308,20 @@ function bindForm(form, api) {
 /* --- home behaviour ---------------------------------------------------- */
 function initHome(api) {
   const R = root, g = G();
-  api.add(caustics($('.hero .caustics', R), $('.hero', R), { tint: [0.6, 0.95, 1.0] }));
+  if (!isMob()) api.add(caustics($('.hero .caustics', R), $('.hero', R), { tint: [0.6, 0.95, 1.0] }));
   api.add(caustics($('.contact .caustics', R), $('.contact', R), { tint: [0.4, 0.82, 0.95], k: 0.9 }));
   startVideo($('.hero__video', R), api);
   bindForm($('.contact form', R), api);
 
   /* the whole "who we are" section stays put while "about" slides over it, however tall it is */
   const pil = $('.pillars', R);
-  const stick = () => { pil.style.top = Math.min(0, innerHeight - pil.offsetHeight) + 'px'; };
+  /* phones resize the viewport whenever the address bar slides; only react to real width changes there */
+  let vw = 0, vh = 0;
+  const stick = () => {
+    if (!isMob() || innerWidth !== vw || !vh) { vw = innerWidth; vh = innerHeight; }
+    const top = Math.min(0, vh - pil.offsetHeight) + 'px';
+    if (pil.style.top !== top) pil.style.top = top;
+  };
   stick(); api.on(window, 'resize', stick);
   if (window.ResizeObserver) { const ro = new ResizeObserver(stick); ro.observe(pil); api.add(() => ro.disconnect()); }
 
@@ -1322,18 +1338,16 @@ function initHome(api) {
 
   if (!g) { initExplore(api); initBuild(api); initFaq(api); return; }
 
-  /* 01 hero — loader-synced mask reveal, word rise, buttons wiped in place, then scroll clip */
+  /* 01 hero — background is simply there when the loader lifts; word rise, buttons wiped in place, then scroll clip */
   const hero = $('.hero', R), media = $('.hero__media', R);
   const words = splitWords($('.hero__h', R));
-  gsap.set(media, { clipPath: 'inset(16% 24% 16% 24%)', scale: 1.22 });
   gsap.set(words, { yPercent: 118, rotate: 5 });
   gsap.set('.hero__eyebrow', { x: -60, autoAlpha: 0 });
   gsap.set('.hero__sub', { x: 60, autoAlpha: 0 });
   gsap.set('.hero__ctas .btn', { clipPath: 'inset(0% 100% 0% 0%)' });
   gsap.set('.hero__aside', { autoAlpha: 0, y: 24 });
   const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
-    .to(media, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.9, ease: 'expo.inOut' })
-    .to(words, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .055 }, '-=.95')
+    .to(words, { yPercent: 0, rotate: 0, duration: 1.3, stagger: .055 }, 0)
     .to('.hero__eyebrow', { x: 0, autoAlpha: 1, duration: 1.2 }, '<.05')
     .to('.hero__sub', { x: 0, autoAlpha: 1, duration: 1.2 }, '<.15')
     .to('.hero__ctas .btn', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, stagger: .14, ease: 'expo.inOut', clearProps: 'clipPath' }, '<.1')
@@ -1343,29 +1357,30 @@ function initHome(api) {
     const qx = gsap.quickTo(media, 'x', { duration: 1.4, ease: 'power3' }), qy = gsap.quickTo(media, 'y', { duration: 1.4, ease: 'power3' });
     api.on(hero, 'pointermove', e => { qx((e.clientX / innerWidth - .5) * -22); qy((e.clientY / innerHeight - .5) * -16); });
   }
-  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+  const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  if (!isMob()) heroTl
     .fromTo(hero, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 3.5% 9% 3.5% round 28px)', ease: 'none' }, 0)
-    .to('.hero__poster, .hero__video', { yPercent: 9, ease: 'none' }, 0)
-    .to('.hero__content', { autoAlpha: 0, ease: 'power2.in' }, 0);
+    .to('.hero__poster, .hero__video', { yPercent: 9, ease: 'none' }, 0);
+  heroTl.to('.hero__content', { autoAlpha: 0, ease: 'power2.in' }, 0);
 
   /* 02 who we are — cards hinge up in 3D; the section recedes as "about" covers it */
   const pcTr = { trigger: '.pillars__cards', start: 'top 86%' };
   gsap.fromTo('.pillars__head > *', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: pil, start: 'top 78%' } });
   gsap.fromTo('.pillars__card', { rotateX: -34, y: 80, autoAlpha: 0, transformPerspective: 1200, transformOrigin: '50% 100%' }, { rotateX: 0, y: 0, autoAlpha: 1, stagger: .13, duration: 1.4, ease: 'expo.out', scrollTrigger: pcTr });
   gsap.fromTo('.pillars__img img', { scale: 1.3 }, { scale: 1, stagger: .13, duration: 2, ease: 'expo.out', scrollTrigger: { ...pcTr } });
-  gsap.set('.pillars__in', { transformOrigin: '50% 15%' });
-  gsap.timeline({ scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'top top', scrub: true } })
-    .fromTo('.pillars__in', { scale: 1 }, { scale: .9, ease: 'none' }, 0)
-    .fromTo('.pillars__dim', { autoAlpha: 0 }, { autoAlpha: .55, ease: 'none' }, 0);
+  const mob = isMob();
+  const cover = gsap.timeline({ scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'top top', scrub: mob ? .3 : true } });
+  if (!mob) { gsap.set('.pillars__in', { transformOrigin: '50% 15%' }); cover.fromTo('.pillars__in', { scale: 1 }, { scale: .9, ease: 'none' }, 0); }
+  cover.fromTo('.pillars__dim', { autoAlpha: 0 }, { autoAlpha: .55, ease: 'none' }, 0);
 
   /* 03 about — blurred word focus, directional mosaic wipes with inner drift, cards with drawn rules */
   const st = $('.story', R);
-  gsap.fromTo(splitWords($('.story__h', R)), { autoAlpha: 0, filter: 'blur(12px)', x: 28 }, { autoAlpha: 1, filter: 'blur(0px)', x: 0, stagger: .07, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: st, start: 'top 68%' } });
+  gsap.fromTo(splitWords($('.story__h', R)), mob ? { autoAlpha: 0, x: 28 } : { autoAlpha: 0, filter: 'blur(12px)', x: 28 }, { autoAlpha: 1, x: 0, ...(mob ? {} : { filter: 'blur(0px)' }), stagger: .07, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: st, start: 'top 68%' } });
   gsap.fromTo('.story__intro > :not(h2)', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: st, start: 'top 68%' } });
   const clips = ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 100%)', 'inset(0% 100% 0% 0%)'];
   $$('.story__fig', R).forEach((f, i) => {
     gsap.fromTo(f, { clipPath: clips[i] }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, delay: i * .16, ease: 'expo.inOut', scrollTrigger: { trigger: mosaic, start: 'top 80%' } });
-    gsap.fromTo($('img', f), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!mob) gsap.fromTo($('img', f), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   const scTr = { trigger: '.story__cards', start: 'top 86%' };
   gsap.fromTo('.story__card', { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: scTr });
@@ -1393,9 +1408,11 @@ function startVideo(v, api) {
   if (!v) return;
   const hero = v.closest('.hero');
   const fallback = () => { hero && hero.classList.add('no-video'); videoDone(); };
+  /* phones: no video at all — the still poster is lighter and never lags */
+  if (isMob()) { v.remove(); return fallback(); }
   const c = navigator.connection;
   if (RM || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return fallback();
-  const srcs = [innerWidth <= 900 ? VIDEO.sm : VIDEO.lg, VIDEO.origin];
+  const srcs = [VIDEO.lg, VIDEO.origin];
   let si = 0, seen = true, last = -1, still = 0, at = 0;
   const live = () => seen && !document.hidden && v.isConnected;
   const play = () => { if (!live()) return; const p = v.play(); p && p.catch(() => {}); };
@@ -1530,7 +1547,7 @@ function initBuild(api) {
   };
   steps.forEach(s => { if (+s.dataset.i) gsap.set(s, { autoAlpha: 0 }); });
   ticks[0].classList.add('is-done');
-  gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + innerHeight * (isMob() ? 5.5 : 7.5), pin: true, scrub: true, invalidateOnRefresh: true,
+  gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: () => '+=' + innerHeight * (isMob() ? 5.5 : 7.5), pin: true, anticipatePin: 1, scrub: isMob() ? .6 : true, invalidateOnRefresh: true,
     onUpdate: s => { prog = s.progress; bar.style.transform = `scaleX(${prog})`; setStep(Math.min(7, Math.floor(prog * 8 + 0.0001))); scene && scene.set(prog); } } })
     .to({}, { duration: 1 });
   gsap.fromTo('.build__head', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 60%' } });
@@ -1557,8 +1574,8 @@ async function createBuildScene(canvas, labels) {
   const test = document.createElement('canvas');
   if (!(test.getContext('webgl2') || test.getContext('webgl'))) throw new Error('no webgl');
   const mob = innerWidth <= 900;
-  const r = new T.WebGLRenderer({ canvas, antialias: !mob, alpha: true, powerPreference: 'high-performance' });
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, mob ? 1.25 : 1.75));
+  const r = new T.WebGLRenderer({ canvas, antialias: !mob, alpha: true, powerPreference: mob ? 'default' : 'high-performance' });
+  r.setPixelRatio(mob ? 1 : Math.min(devicePixelRatio || 1, 1.75));
   r.setClearColor(0x000000, 0);
   r.localClippingEnabled = true;
   const scene = new T.Scene();
@@ -1566,12 +1583,16 @@ async function createBuildScene(canvas, labels) {
   const cam = new T.PerspectiveCamera(mob ? 50 : 38, 1, .1, 200);
   scene.add(new T.HemisphereLight(0xcff6ff, 0x0b2230, 1.25));
   const sun = new T.DirectionalLight(0xffffff, 1.7); sun.position.set(9, 18, 7); scene.add(sun);
-  const fill = new T.DirectionalLight(0x7fdcea, .5); fill.position.set(-10, 6, -8); scene.add(fill);
+  if (!mob) { const fill = new T.DirectionalLight(0x7fdcea, .5); fill.position.set(-10, 6, -8); scene.add(fill); }
 
   const L = 10, W = 5, DP = 2, hx = L / 2, hz = W / 2, TK = .22, ix = hx - TK, iz = hz - TK, fy = -DP + TK;
   const disposables = [];
   const keep = o => { disposables.push(o); return o; };
-  const std = p => keep(new T.MeshStandardMaterial(p));
+  const std = p => {
+    if (!mob) return keep(new T.MeshStandardMaterial(p));
+    const { roughness, metalness, ...q } = p;
+    return keep(new T.MeshLambertMaterial(q));
+  };
   const geo = g => keep(g);
   const mTop = std({ color: 0x123a48, roughness: .95 });
   const mEarth = std({ color: 0x5a4431, roughness: 1 });
@@ -1669,7 +1690,7 @@ async function createBuildScene(canvas, labels) {
   /* water */
   const mWater = std({ color: 0x20BBD0, transparent: true, opacity: .5, roughness: .08, metalness: .05, depthWrite: false });
   const water = new T.Mesh(geo(new T.BoxGeometry(2 * ix - .02, 1, 2 * iz - .02)), mWater); scene.add(water);
-  const sG = geo(new T.PlaneGeometry(2 * ix - .02, 2 * iz - .02, 48, 24));
+  const sG = geo(new T.PlaneGeometry(2 * ix - .02, 2 * iz - .02, mob ? 20 : 48, mob ? 10 : 24));
   const surface = new T.Mesh(sG, std({ color: 0x7fe6f2, transparent: true, opacity: .6, roughness: .05, metalness: .1, side: T.DoubleSide }));
   surface.rotation.x = -Math.PI / 2; scene.add(surface);
   const sPos = sG.attributes.position; const sBase = Float32Array.from(sPos.array);
@@ -1684,7 +1705,7 @@ async function createBuildScene(canvas, labels) {
   ladder.position.set(2.6, 0, iz);
   const lampMat = std({ color: 0xbff8ff, emissive: 0x7ff0ff, emissiveIntensity: 0 });
   const lamps = [-2.8, 0, 2.8].flatMap(x => [-1, 1].map(s => { const m = new T.Mesh(geo(new T.CircleGeometry(.13, 20)), lampMat); m.position.set(x, -.95, s * (iz - .012)); m.rotation.y = s > 0 ? Math.PI : 0; scene.add(m); return m; }));
-  const pls = [-2.5, 2.5].map(x => { const l = new T.PointLight(0x5fe6f5, 0, 9, 1.6); l.position.set(x, -1, 0); scene.add(l); return l; });
+  const pls = mob ? [] : [-2.5, 2.5].map(x => { const l = new T.PointLight(0x5fe6f5, 0, 9, 1.6); l.position.set(x, -1, 0); scene.add(l); return l; });
   const deckFrom = new T.Color(0x123a48), deckTo = new T.Color(0x24505f);
 
   /* camera path */
@@ -1706,8 +1727,9 @@ async function createBuildScene(canvas, labels) {
   };
   const levelAt = s => s < 5 ? 0 : s < 5.6 ? sm(sg(s, 5.05, 5.6)) : s < 6 ? 1 : s < 6.22 ? 1 - sm(sg(s, 6, 6.22)) : s < 6.75 ? 0 : s < 7 ? sm(sg(s, 6.75, 7)) : 1;
   let lv = fy;
+  let dirty = true;
   function apply(s) {
-    S = s;
+    S = s; dirty = true;
     grid.material.opacity = .32 * sm(sg(s, 0, .3)) * (1 - sg(s, 1.6, 2.3));
     grid.visible = grid.material.opacity > .001;
     outline.geometry.setDrawRange(0, Math.floor(sm(sg(s, .1, .75)) * (N + 1)));
@@ -1757,17 +1779,22 @@ async function createBuildScene(canvas, labels) {
   };
   const ro = new ResizeObserver(resize); ro.observe(canvas);
   resize();
-  let raf = 0, vis = false, t = 0, last = performance.now();
+  let raf = 0, vis = false, t = 0, last = performance.now(), wave = 0;
+  /* phones: draw only when the scroll moved the scene, and ripple the water at ~30fps */
   const loop = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
-    if (surface.visible) {
+    if (vis) raf = requestAnimationFrame(loop);
+    const ripple = surface.visible && (!mob || now - wave > 33);
+    if (mob && !dirty && !ripple) return;
+    dirty = false;
+    if (ripple) {
+      wave = now;
       const a = sPos.array;
       for (let k = 0; k < a.length; k += 3) { const x = sBase[k], y = sBase[k + 1]; a[k + 2] = Math.sin(x * 1.7 + t * 1.9) * .025 + Math.cos(y * 2.3 + t * 1.4) * .02; }
       sPos.needsUpdate = true; sG.computeVertexNormals();
     }
     if (S > 5.5 && S < 6.05) plant.material.emissiveIntensity = .35 + .25 * Math.sin(now / 160);
     r.render(scene, cam); placeLabels();
-    if (vis) raf = requestAnimationFrame(loop);
   };
   const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) { last = performance.now(); raf = requestAnimationFrame(loop); } });
   io.observe(canvas);
